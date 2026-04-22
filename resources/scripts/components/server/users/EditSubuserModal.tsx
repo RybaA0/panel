@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Subuser } from '@/state/server/subusers';
 import { Form, Formik } from 'formik';
 import { array, object, string } from 'yup';
@@ -102,19 +102,29 @@ const EditSubuserModal = ({ subuser }: Props) => {
                 permissions: array().of(string()),
             })}
         >
-            <Form>
-                <div css={tw`flex justify-between`}>
-                    <h2 css={tw`text-2xl`} ref={ref}>
-                        {subuser
-                            ? `${canEditUser ? 'Modify' : 'View'} permissions for ${subuser.email}`
-                            : 'Create new subuser'}
-                    </h2>
-                    <div>
-                        <Button type={'submit'} css={tw`w-full sm:w-auto`}>
-                            {subuser ? 'Save' : 'Invite User'}
-                        </Button>
+            {({ setFieldValue, values }) => (
+                <Form>
+                    <div css={tw`flex justify-between items-center`}>
+                        <h2 css={tw`text-2xl`} ref={ref}>
+                            {subuser
+                                ? `${canEditUser ? 'Modify' : 'View'} permissions for ${subuser.email}`
+                                : 'Create New Subuser'}
+                        </h2>
+                        <div css={tw`flex gap-2`}>
+                            {!subuser && canEditUser && (
+                                <Button
+                                    type={'button'}
+                                    onClick={() => setFieldValue('permissions', editablePermissions)}
+                                    css={tw`bg-cyan-600 hover:bg-cyan-700`}
+                                >
+                                    ALL PERMISSIONS
+                                </Button>
+                            )}
+                            <Button type={'submit'} css={tw`w-full sm:w-auto`}>
+                                {subuser ? 'Save' : 'Invite User'}
+                            </Button>
+                        </div>
                     </div>
-                </div>
                 <FlashMessageRender byKey={'user:edit'} css={tw`mt-4`} />
                 {!isRootAdmin && loggedInPermissions[0] !== '*' && (
                     <div css={tw`mt-4 pl-4 py-2 border-l-4 border-cyan-400`}>
@@ -165,6 +175,7 @@ const EditSubuserModal = ({ subuser }: Props) => {
                     </div>
                 </Can>
             </Form>
+            )}
         </Formik>
     );
 };

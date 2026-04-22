@@ -12,7 +12,10 @@ use Pterodactyl\Services\Users\UserUpdateService;
 use Pterodactyl\Transformers\Api\Client\AccountTransformer;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
+use Pterodactyl\Http\Requests\Api\Client\Account\UpdateLanguageRequest;
+use Pterodactyl\Contracts\Repository\SettingsRepositoryInterface;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class AccountController extends ClientApiController
 {
@@ -24,8 +27,11 @@ class AccountController extends ClientApiController
     /**
      * AccountController constructor.
      */
-    public function __construct(private AuthManager $manager, private UserUpdateService $updateService)
-    {
+    public function __construct(
+        private AuthManager $manager,
+        private UserUpdateService $updateService,
+        private SettingsRepositoryInterface $settings,
+    ) {
         parent::__construct();
     }
 
@@ -88,5 +94,36 @@ class AccountController extends ClientApiController
         }
 
         return new JsonResponse([], Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * Update the authenticated user's language preference.
+     */
+    public function updateLanguage(UpdateLanguageRequest $request): JsonResponse
+    {
+        // Check if language selection is enabled
+        $languageSelectionEnabled = $this->settings->get('settings::gzteam:language:enabled', true);
+        
+        if (!$languageSelectionEnabled) {
+            throw new BadRequestHttpException('Language selection is currently disabled.');
+        }
+
+        $user = $request->user();
+        $oldLanguage = $user->language ?? 'en';
+        $newLanguage = $request->validated('language');
+
+        // Only update if language actually changed
+        if ($oldLanguage !== $newLanguage) {
+            $this->updateService->handle($user, ['language' => $newLanguage]);
+
+            Activity::event('user:account.language-changed')
+                ->property(['old' => $oldLanguage, 'new' => $newLanguage])
+                ->log();
+        }
+
+        return new JsonResponse([
+            'message' => 'Language preference updated successfully.',
+            'language' => $newLanguage,
+        ]);
     }
 }

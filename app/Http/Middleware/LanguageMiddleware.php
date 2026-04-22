@@ -19,7 +19,19 @@ class LanguageMiddleware
      */
     public function handle(Request $request, \Closure $next): mixed
     {
-        $this->app->setLocale($request->user()->language ?? config('app.locale', 'en'));
+        \Log::info('LanguageMiddleware - Current locale BEFORE:', ['locale' => $this->app->getLocale()]);
+        \Log::info('LanguageMiddleware - Fallback locale:', ['fallback' => config('app.fallback_locale', 'en')]);
+        
+        // Only set locale if it hasn't been set by SetUserLocale middleware
+        if ($this->app->getLocale() === config('app.fallback_locale', 'en')) {
+            $locale = $request->user()?->language ?? config('app.locale', 'en');
+            $this->app->setLocale($locale);
+            \Log::info('LanguageMiddleware - Locale was fallback, set to:', ['locale' => $locale]);
+        } else {
+            \Log::info('LanguageMiddleware - Locale already set, NOT changing it');
+        }
+
+        \Log::info('LanguageMiddleware - Current locale AFTER:', ['locale' => $this->app->getLocale()]);
 
         return $next($request);
     }

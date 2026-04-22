@@ -7,6 +7,10 @@ export interface SiteSettings {
         enabled: boolean;
         siteKey: string;
     };
+    gpanelAi?: {
+        enabled: boolean;
+        language: string;
+    };
 }
 
 export interface SettingsStore {

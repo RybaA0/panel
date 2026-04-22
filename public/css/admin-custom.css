@@ -1,0 +1,322 @@
+/* Custom Admin Panel Styles */
+
+/* CSS Variables */
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: rgba(17, 24, 39, 0.7);
+    --primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    --border: rgba(255,255,255,0.08);
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+}
+
+/* Background color - Dark theme */
+body.skin-blue {
+    background-color: var(--bg-main) !important;
+}
+
+.content-wrapper,
+.main-footer {
+    background-color: transparent !important;
+}
+
+.content-wrapper {
+    min-height: calc(100vh - 101px);
+}
+
+/* Main content boxes with blur effect */
+.content-wrapper .box {
+    background-color: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+}
+
+.box-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+}
+
+.box-body {
+    color: var(--text-main) !important;
+}
+
+.box-title {
+    color: var(--text-main) !important;
+}
+
+/* Sidebar dark theme */
+.main-sidebar {
+    background-color: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-right: 1px solid var(--border) !important;
+}
+
+.sidebar-menu > li.header {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+}
+
+.sidebar-menu > li > a {
+    color: var(--text-main) !important;
+}
+
+.sidebar-menu > li:hover > a,
+.sidebar-menu > li.active > a {
+    background: var(--primary) !important;
+    color: var(--text-main) !important;
+}
+
+/* Header dark theme */
+.main-header {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.main-header .logo {
+    background: var(--primary) !important;
+    color: var(--text-main) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+.main-header .navbar {
+    background: transparent !important;
+}
+
+.navbar-nav > li > a {
+    color: var(--text-main) !important;
+}
+
+/* Footer dark theme */
+.main-footer {
+    background-color: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border) !important;
+    color: var(--text-muted) !important;
+}
+
+/* Forms and inputs */
+.form-control {
+    background-color: rgba(17, 24, 39, 0.5) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+}
+
+.form-control:focus {
+    background-color: rgba(17, 24, 39, 0.7) !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25) !important;
+}
+
+/* Buttons with gradient */
+.btn-primary {
+    background: var(--primary) !important;
+    border: none !important;
+    color: var(--text-main) !important;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* Tables */
+.table {
+    color: var(--text-main) !important;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+    border-color: var(--border) !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Alerts */
+.alert {
+    background-color: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border) !important;
+    color: var(--text-main) !important;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+}
+
+.breadcrumb > li + li:before {
+    color: var(--text-muted) !important;
+}
+
+.breadcrumb > li > a {
+    color: var(--text-main) !important;
+}
+
+.breadcrumb > .active {
+    color: var(--text-muted) !important;
+}
+
+/* Content header */
+.content-header h1 {
+    color: var(--text-main) !important;
+}
+
+.content-header h1 small {
+    color: var(--text-muted) !important;
+}
+
+/* GPanel Neon Badge */
+.gpanel-badge {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 210px;
+    padding: 15px;
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    text-align: center;
+    background-clip: padding-box;
+    z-index: 999;
+}
+
+.gpanel-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: neonBorder 2s ease-in-out infinite;
+}
+
+@keyframes neonBorder {
+    0%, 100% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #3b82f6) drop-shadow(0 0 16px #8b5cf6);
+    }
+    50% {
+        opacity: 0.7;
+        filter: drop-shadow(0 0 12px #3b82f6) drop-shadow(0 0 24px #8b5cf6);
+    }
+}
+
+.gpanel-badge-content {
+    position: relative;
+    z-index: 1;
+}
+
+.gpanel-title {
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5),
+                 0 0 40px rgba(139, 92, 246, 0.3);
+    animation: neonGlow 2s ease-in-out infinite;
+    letter-spacing: 2px;
+}
+
+@keyframes neonGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #3b82f6) drop-shadow(0 0 12px #8b5cf6);
+    }
+    50% {
+        filter: drop-shadow(0 0 16px #3b82f6) drop-shadow(0 0 24px #8b5cf6);
+    }
+}
+
+.gpanel-version {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    font-weight: 500;
+}
+
+.gpanel-author {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* Adjust sidebar to make room for badge */
+.sidebar {
+    padding-bottom: 140px !important;
+}
+
+/* Treeview menu styles */
+.sidebar-menu .treeview-menu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(0,0,0,0.1);
+}
+
+.sidebar-menu .treeview.menu-open > .treeview-menu {
+    display: block;
+}
+
+.sidebar-menu .treeview > a > .pull-right-container > .fa-angle-left {
+    transition: transform 0.3s ease;
+}
+
+.sidebar-menu .treeview.menu-open > a > .pull-right-container > .fa-angle-left {
+    transform: rotate(-90deg);
+}
+
+.sidebar-menu .treeview-menu > li {
+    padding-left: 20px;
+}
+
+.sidebar-menu .treeview-menu > li > a {
+    color: #b8c7ce;
+    padding: 5px 5px 5px 15px;
+    display: block;
+    font-size: 14px;
+}
+
+.sidebar-menu .treeview-menu > li > a:hover {
+    color: #fff;
+    background: rgba(0,0,0,0.1);
+}
+
+.sidebar-menu .treeview-menu > li.active > a,
+.sidebar-menu .treeview-menu > li > a:focus {
+    color: #fff;
+}
+
+.sidebar-menu .treeview > a {
+    cursor: pointer;
+}
+
+/* Animation for menu slide */
+.treeview-menu {
+    transition: all 0.3s ease;
+}

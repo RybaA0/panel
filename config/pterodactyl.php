@@ -193,4 +193,117 @@ return [
     'features' => [
         'new_server_identifiers' => (bool) env('PTERODACTYL_USE_SERVER_IDENTIFIERS', false),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Registration Settings
+    |--------------------------------------------------------------------------
+    |
+    | This section controls user registration on the panel.
+    */
+
+    'registration' => [
+        'enabled' => env('PTERODACTYL_REGISTRATION_ENABLED', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Wings Monitor Settings
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for the Wings Monitor WebSocket bridge that provides
+    | real-time server log monitoring and error detection.
+    */
+
+    'wings_monitor' => [
+        // Webhook token for accepting error reports from the Node.js bridge
+        'webhook_token' => env('WINGS_MONITOR_WEBHOOK_TOKEN'),
+        
+        // Enable/disable Wings Monitor integration
+        'enabled' => env('WINGS_MONITOR_ENABLED', false),
+        
+        // WebSocket server URL (for frontend connection)
+        'ws_url' => env('WINGS_MONITOR_WS_URL', 'ws://localhost:3001'),
+    ],
+    /*
+    |--------------------------------------------------------------------------
+    | GPanel AI Assistant
+    |--------------------------------------------------------------------------
+    |
+    | Configuration for the AI-powered console assistant. This feature uses
+    | Google Gemini API to analyze server console logs and provide helpful
+    | suggestions to users. Admin can enable/disable this feature in GZTEAM Settings.
+    */
+
+    'gzteam' => [
+        'gpanel_ai' => [
+            'enabled' => env('GPANEL_AI_ENABLED', false),
+            'api_key' => env('GEMINI_API_KEY', ''),
+            'limit' => env('GPANEL_AI_LIMIT', 10000),
+            'language' => env('GPANEL_AI_LANGUAGE', 'English'),
+        ],
+        'language' => [
+            'enabled' => env('GZTEAM_LANGUAGE_ENABLED', true),
+        ],
+        'gzfree_servers' => [
+            // Enable/disable the free servers system
+            'enabled' => env('GZFREE_SERVERS_ENABLED', false),
+            
+            // Maximum number of free servers per user (0 = unlimited)
+            'limit_per_user' => env('GZFREE_SERVERS_LIMIT', 1),
+            
+            // Duration of free server in hours (default: 5 hours)
+            'server_duration_hours' => env('GZFREE_SERVERS_DURATION', 5),
+            
+            // Hours after expiration before auto-deletion (default: 24 hours)
+            'delete_after_hours' => env('GZFREE_SERVERS_DELETE_AFTER', 24),
+            
+            // Maximum number of times a free server can be renewed (0 = unlimited)
+            'max_renewals' => env('GZFREE_SERVERS_MAX_RENEWALS', 0),
+            
+            // Show "FREE" badge on free servers in the client area
+            'show_badge' => env('GZFREE_SERVERS_SHOW_BADGE', true),
+        ],
+        'gzsubdomain' => [
+            // Enable/disable the GZ Subdomain system
+            'enabled' => env('GZSUBDOMAIN_ENABLED', false),
+            
+            // Cloudflare API credentials
+            'cloudflare' => [
+                'email' => env('CLOUDFLARE_EMAIL', ''),
+                'api_key' => env('CLOUDFLARE_API_KEY', ''),
+            ],
+            
+            // Subdomain limits
+            'limits' => [
+                // Maximum number of subdomains per user
+                'per_user' => env('GZSUBDOMAIN_LIMIT_PER_USER', 5),
+                
+                // Maximum number of subdomains per server
+                'per_server' => env('GZSUBDOMAIN_LIMIT_PER_SERVER', 3),
+            ],
+            
+            // Discord notifications for subdomain events
+            'discord_notifications' => env('GZSUBDOMAIN_DISCORD_NOTIFICATIONS', true),
+        ],
+        'gzplugininstaller' => [
+            // Enable/disable the GZ Plugin Installer system
+            'enabled' => env('GZPLUGININSTALLER_ENABLED', false),
+            
+            // Allowed egg IDs (comma-separated). Empty = all eggs allowed
+            // Example: "1,2,3" to allow only specific Minecraft eggs
+            'allowed_eggs' => env('GZPLUGININSTALLER_ALLOWED_EGGS', ''),
+            
+            // Provider settings - enable/disable specific plugin sources
+            'providers' => [
+                'modrinth' => env('GZPLUGININSTALLER_MODRINTH_ENABLED', true),
+                'spigotmc' => env('GZPLUGININSTALLER_SPIGOTMC_ENABLED', true),
+                'hangar' => env('GZPLUGININSTALLER_HANGAR_ENABLED', true),
+                'curseforge' => env('GZPLUGININSTALLER_CURSEFORGE_ENABLED', true),
+            ],
+            
+            // Discord notifications for plugin events
+            'discord_notifications' => env('GZPLUGININSTALLER_DISCORD_NOTIFICATIONS', true),
+        ],
+    ],
 ];

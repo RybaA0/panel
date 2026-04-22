@@ -47,7 +47,7 @@ enum ResourceLimit
             self::Database => Limit::perMinute(2),
             self::FilePull => Limit::perMinutes(10, 5),
             self::Subuser => Limit::perMinutes(15, 10),
-            self::Websocket => Limit::perMinute(5),
+            self::Websocket => Limit::perMinute(30),
             default => Limit::perMinute(2),
         };
     }

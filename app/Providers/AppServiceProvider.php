@@ -3,6 +3,7 @@
 namespace Pterodactyl\Providers;
 
 use Pterodactyl\Models;
+use Pterodactyl\Observers\AdminLogObserver;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Pagination\Paginator;
@@ -49,6 +50,9 @@ class AppServiceProvider extends ServiceProvider
             'task' => Models\Task::class,
             'user' => Models\User::class,
         ]);
+
+        // Register AdminLog observer for automatic cleanup
+        Models\AdminLog::observe(AdminLogObserver::class);
     }
 
     /**

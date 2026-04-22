@@ -20,6 +20,47 @@ use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
 Route::get('/', [Client\ClientController::class, 'index'])->name('api:client.index');
 Route::get('/permissions', [Client\ClientController::class, 'permissions']);
 
+/*
+|--------------------------------------------------------------------------
+| Shop API
+|--------------------------------------------------------------------------
+|
+| Endpoint: /api/shop
+|
+*/
+Route::group(['prefix' => '/shop'], function () {
+    Route::get('/categories', [Client\Shop\ShopController::class, 'categories']);
+    Route::get('/categories/{category}', [Client\Shop\ShopController::class, 'games']);
+    Route::get('/payment/invoice/{id}', [Client\Shop\PaymentController::class, 'viewInvoice']);
+    Route::post('/order', [Client\Shop\ShopController::class, 'order']);
+
+    Route::post('/payment', [Client\Shop\PaymentController::class, 'getDetails']);
+    Route::post('/payment/paypal', [Client\Shop\PaymentController::class, 'paypal']);
+    Route::post('/payment/stripe', [Client\Shop\PaymentController::class, 'stripe']);
+
+    Route::group(['prefix' => '/affiliate'], function () {
+        Route::get('/', [Client\Shop\AffiliateController::class, 'index']);
+        Route::post('/withdraw', [Client\Shop\AffiliateController::class, 'withdraw']);
+        Route::post('/code', [Client\Shop\AffiliateController::class, 'updateCode']);
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
+| GZ Free Servers API
+|--------------------------------------------------------------------------
+|
+| Endpoint: /api/client/gzfreeservers
+|
+*/
+Route::group(['prefix' => '/gzfreeservers'], function () {
+    Route::get('/packages', [Client\GzFreeServersController::class, 'getPackages']);
+    Route::get('/user-info', [Client\GzFreeServersController::class, 'getUserInfo']);
+    Route::post('/create', [Client\GzFreeServersController::class, 'createServer']);
+    Route::post('/renew/{server}', [Client\GzFreeServersController::class, 'renewServer']);
+    Route::delete('/delete/{server}', [Client\GzFreeServersController::class, 'deleteServer']);
+});
+
 Route::prefix('/account')->middleware(AccountSubject::class)->group(function () {
     Route::prefix('/')->withoutMiddleware(RequireTwoFactorAuthentication::class)->group(function () {
         Route::get('/', [Client\AccountController::class, 'index'])->name('api:client.account');
@@ -32,6 +73,7 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
         ->middleware('throttle')
         ->name('api:client.account.update-email');
     Route::put('/password', [Client\AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
+    Route::put('/language', [Client\AccountController::class, 'updateLanguage'])->name('api:client.account.update-language');
 
     Route::get('/activity', Client\ActivityLogController::class)->name('api:client.account.activity');
 
@@ -39,10 +81,26 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function () 
     Route::post('/api-keys', [Client\ApiKeyController::class, 'store']);
     Route::delete('/api-keys/{identifier}', [Client\ApiKeyController::class, 'delete']);
 
+    Route::get('/personal', [Client\PersonalSettingsController::class, 'index']);
+    Route::post('/personal', [Client\PersonalSettingsController::class, 'savePersonalSettings']);
+
     Route::prefix('/ssh-keys')->group(function () {
         Route::get('/', [Client\SSHKeyController::class, 'index']);
         Route::post('/', [Client\SSHKeyController::class, 'store']);
         Route::post('/remove', [Client\SSHKeyController::class, 'delete']);
+    });
+
+    // TicketPro Routes
+    Route::prefix('/ticketpro')->group(function () {
+        Route::get('/departments', [Client\TicketPro\TicketController::class, 'getDepartments']);
+        Route::get('/tickets', [Client\TicketPro\TicketController::class, 'listTickets']);
+        Route::post('/tickets', [Client\TicketPro\TicketController::class, 'createTicket']);
+        Route::get('/tickets/{id}', [Client\TicketPro\TicketController::class, 'getTicket']);
+        Route::post('/tickets/{id}/reply', [Client\TicketPro\TicketController::class, 'replyTicket']);
+        Route::post('/tickets/{id}/close', [Client\TicketPro\TicketController::class, 'closeTicket']);
+        Route::get('/unread', [Client\TicketPro\TicketController::class, 'getUnreadCount']);
+        Route::post('/attachments', [Client\TicketPro\TicketController::class, 'uploadAttachment']);
+        Route::get('/attachments/{id}', [Client\TicketPro\TicketController::class, 'downloadAttachment']);
     });
 });
 
@@ -68,9 +126,13 @@ Route::group([
         ->name('api:client:server.ws');
     Route::get('/resources', Client\Servers\ResourceUtilizationController::class)->name('api:client:server.resources');
     Route::get('/activity', Client\Servers\ActivityLogController::class)->name('api:client:server.activity');
+    Route::get('/server-logs', Client\Servers\ServerLogController::class)->name('api:client:server.server-logs');
 
+    Route::get('/command-history', [Client\Servers\CommandHistoryController::class, 'index']);
+    Route::post('/command-history', [Client\Servers\CommandHistoryController::class, 'store']);
     Route::post('/command', [Client\Servers\CommandController::class, 'index']);
     Route::post('/power', [Client\Servers\PowerController::class, 'index']);
+    Route::post('/gpanel-ai', [Client\Servers\GPanelAIController::class, 'analyze']);
 
     Route::group(['prefix' => '/databases'], function () {
         Route::get('/', [Client\Servers\DatabaseController::class, 'index']);
@@ -145,9 +207,32 @@ Route::group([
         Route::put('/variable', [Client\Servers\StartupController::class, 'update']);
     });
 
+    Route::group(['prefix' => '/subdomains'], function () {
+        Route::get('/', [Client\Servers\SubdomainController::class, 'index']);
+        Route::get('/domains', [Client\Servers\SubdomainController::class, 'availableDomains']);
+        Route::post('/', [Client\Servers\SubdomainController::class, 'store']);
+        Route::get('/{subdomain}', [Client\Servers\SubdomainController::class, 'show']);
+        Route::delete('/{subdomain}', [Client\Servers\SubdomainController::class, 'destroy']);
+    });
+
+    Route::group(['prefix' => '/minecraft'], function () {
+        Route::get('/plugins/settings', [Client\Servers\MinecraftPluginInstallerController::class, 'getSettings']);
+        Route::get('/plugins/server-version', [Client\Servers\MinecraftPluginInstallerController::class, 'getServerMinecraftVersion']);
+        Route::get('/plugins', [Client\Servers\MinecraftPluginInstallerController::class, 'index']);
+        Route::get('/plugins/installed', [Client\Servers\MinecraftPluginInstallerController::class, 'getInstalledPlugins']);
+        Route::get('/plugins/{pluginId}/versions', [Client\Servers\MinecraftPluginInstallerController::class, 'versions']);
+        Route::get('/plugins/minecraft-versions', [Client\Servers\MinecraftPluginInstallerController::class, 'getMinecraftVersions']);
+        Route::get('/plugins/loaders', [Client\Servers\MinecraftPluginInstallerController::class, 'getPluginLoaders']);
+        Route::post('/plugins/install', [Client\Servers\MinecraftPluginInstallerController::class, 'install']);
+        Route::delete('/plugins/{pluginId}', [Client\Servers\MinecraftPluginInstallerController::class, 'removePlugin']);
+    });
+
     Route::group(['prefix' => '/settings'], function () {
         Route::post('/rename', [Client\Servers\SettingsController::class, 'rename']);
         Route::post('/reinstall', [Client\Servers\SettingsController::class, 'reinstall']);
         Route::put('/docker-image', [Client\Servers\SettingsController::class, 'dockerImage']);
+
+        Route::get('/renew', [Client\Servers\ServerRenewController::class, 'index'])->withoutMiddleware([AuthenticateServerAccess::class]);
+        Route::post('/renew', [Client\Servers\ServerRenewController::class, 'renew'])->withoutMiddleware([AuthenticateServerAccess::class]);
     });
 });

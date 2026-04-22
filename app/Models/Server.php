@@ -194,6 +194,10 @@ class Server extends Model implements Identifiable
         'database_limit' => 'integer',
         'allocation_limit' => 'integer',
         'backup_limit' => 'integer',
+        'is_free_server' => 'boolean',
+        'free_package_id' => 'integer',
+        'renew_count' => 'integer',
+        'expire_date' => 'datetime',
         self::CREATED_AT => 'datetime',
         self::UPDATED_AT => 'datetime',
         'deleted_at' => 'datetime',
@@ -381,6 +385,26 @@ class Server extends Model implements Identifiable
     }
 
     /**
+     * Returns all server error logs for this server.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\ServerLog, $this>
+     */
+    public function serverLogs(): HasMany
+    {
+        return $this->hasMany(ServerLog::class);
+    }
+
+    /**
+     * Returns all subdomains associated with this server.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\GZSubdomain, $this>
+     */
+    public function subdomains(): HasMany
+    {
+        return $this->hasMany(GZSubdomain::class);
+    }
+
+    /**
      * Checks if the server is currently in a user-accessible state. If not, an
      * exception is raised. This should be called whenever something needs to make
      * sure the server is not in a weird state that should block user access.
@@ -415,5 +439,125 @@ class Server extends Model implements Identifiable
         ) {
             throw new ServerStateConflictException($this);
         }
+    }
+
+    /**
+     * Get the free package associated with this server.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\Pterodactyl\Models\FreePackage, $this>
+     */
+    public function freePackage(): BelongsTo
+    {
+        return $this->belongsTo(FreePackage::class, 'free_package_id');
+    }
+
+    /**
+     * Check if this is a free server.
+     */
+    public function isFreeServer(): bool
+    {
+        return $this->is_free_server === true;
+    }
+
+    /**
+     * Check if the free server has expired.
+     */
+    public function isExpired(): bool
+    {
+        if (!$this->isFreeServer() || !$this->expire_date) {
+            return false;
+        }
+
+        return now()->greaterThan($this->expire_date);
+    }
+
+    /**
+     * Check if the free server can be renewed.
+     */
+    public function canBeRenewed(): bool
+    {
+        if (!$this->isFreeServer()) {
+            return false;
+        }
+
+        $maxRenewals = config('pterodactyl.gzteam.gzfree_servers.max_renewals', 0);
+        
+        // 0 means unlimited renewals
+        if ($maxRenewals === 0) {
+            return true;
+        }
+
+        return $this->renew_count < $maxRenewals;
+    }
+
+    /**
+     * Get the remaining time before expiration in hours.
+     */
+    public function getRemainingTime(): ?int
+    {
+        if (!$this->isFreeServer() || !$this->expire_date) {
+            return null;
+        }
+
+        $diff = now()->diffInHours($this->expire_date, false);
+        
+        return $diff > 0 ? (int)$diff : 0;
+    }
+
+    /**
+     * Get the remaining time formatted as a human-readable string.
+     */
+    public function getRemainingTimeFormatted(): ?string
+    {
+        if (!$this->isFreeServer() || !$this->expire_date) {
+            return null;
+        }
+
+        if ($this->isExpired()) {
+            return 'Expired';
+        }
+
+        return $this->expire_date->diffForHumans();
+    }
+
+    /**
+     * Renew the free server by extending its expiration date.
+     */
+    public function renewFreeServer(): bool
+    {
+        if (!$this->canBeRenewed()) {
+            return false;
+        }
+
+        $duration = config('pterodactyl.gzteam.gzfree_servers.server_duration_hours', 5);
+        
+        $this->expire_date = now()->addHours($duration);
+        $this->renew_count += 1;
+        
+        return $this->save();
+    }
+
+    /**
+     * Check if the server should be auto-deleted.
+     */
+    public function shouldBeAutoDeleted(): bool
+    {
+        if (!$this->isFreeServer() || !$this->isExpired()) {
+            return false;
+        }
+
+        $deleteAfterHours = config('pterodactyl.gzteam.gzfree_servers.delete_after_hours', 24);
+        
+        // 0 means immediate deletion
+        if ($deleteAfterHours === 0) {
+            return true;
+        }
+
+        // Check if it's been suspended long enough
+        if ($this->isSuspended() && $this->expire_date) {
+            return now()->greaterThan($this->expire_date->addHours($deleteAfterHours));
+        }
+
+        return false;
     }
 }

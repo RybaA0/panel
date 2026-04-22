@@ -46,6 +46,11 @@
                         <textarea name="description" rows="3" class="form-control">{{ old('description', $server->description) }}</textarea>
                         <p class="text-muted small">A brief description of this server.</p>
                     </div>
+                    <div class="form-group">
+                        <label for="expired_at" class="control-label">Expiration Date</label>
+                        <input type="text" name="expired_at" id="expired_at" value="{{ old('expired_at', $server->expired_at) }}" class="form-control" />
+                        <p class="text-muted small">Leave empty to not remove the server when it'll be expired.</p>
+                    </div>
                 </div>
                 <div class="box-footer">
                     {!! csrf_field() !!}

@@ -63,6 +63,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('/api/remote')
                 ->scopeBindings()
                 ->group(base_path('routes/api-remote.php'));
+
+            // Webhook routes (no standard authentication, uses tokens)
+            Route::middleware('api')
+                ->prefix('/api')
+                ->group(base_path('routes/webhooks.php'));
         });
     }
 

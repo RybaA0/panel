@@ -30,6 +30,10 @@ class SettingsServiceProvider extends ServiceProvider
         'pterodactyl:client_features:allocations:enabled',
         'pterodactyl:client_features:allocations:range_start',
         'pterodactyl:client_features:allocations:range_end',
+        'pterodactyl:gzteam:gpanel_ai:enabled',
+        'pterodactyl:gzteam:gpanel_ai:api_key',
+        'pterodactyl:gzteam:gpanel_ai:limit',
+        'pterodactyl:gzteam:gpanel_ai:language',
     ];
 
     /**
@@ -52,6 +56,7 @@ class SettingsServiceProvider extends ServiceProvider
      */
     protected static array $encrypted = [
         'mail:mailers:smtp:password',
+        'pterodactyl:gzteam:gpanel_ai:api_key',
     ];
 
     /**

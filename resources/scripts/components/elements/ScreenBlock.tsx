@@ -7,6 +7,7 @@ import tw from 'twin.macro';
 import Button from '@/components/elements/Button';
 import NotFoundSvg from '@/assets/images/not_found.svg';
 import ServerErrorSvg from '@/assets/images/server_error.svg';
+import SuspendedBox from '@/components/server/settings/SuspendedBox';
 
 interface BaseProps {
     title: string;
@@ -42,6 +43,7 @@ const ActionButton = styled(Button)`
 
 const ScreenBlock = ({ title, image, message, onBack, onRetry }: ScreenBlockProps) => (
     <PageContentBlock>
+        <SuspendedBox />
         <div css={tw`flex justify-center`}>
             <div
                 css={tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 bg-neutral-100 rounded-lg shadow-lg text-center relative`}

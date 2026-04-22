@@ -48,7 +48,7 @@ export default ({ className }: PowerButtonProps) => {
             >
                 Forcibly stopping a server can lead to data corruption.
             </Dialog.Confirm>
-            <Can action={'control.start'}>
+            <Can key="control-start" action={'control.start'}>
                 <Button
                     className={'flex-1'}
                     disabled={status !== 'offline'}
@@ -57,18 +57,27 @@ export default ({ className }: PowerButtonProps) => {
                     Start
                 </Button>
             </Can>
-            <Can action={'control.restart'}>
+            <Can key="control-restart" action={'control.restart'}>
                 <Button.Text className={'flex-1'} disabled={!status} onClick={onButtonClick.bind(this, 'restart')}>
                     Restart
                 </Button.Text>
             </Can>
-            <Can action={'control.stop'}>
+            <Can key="control-stop" action={'control.stop'}>
                 <Button.Danger
                     className={'flex-1'}
                     disabled={status === 'offline'}
-                    onClick={onButtonClick.bind(this, killable ? 'kill' : 'stop')}
+                    onClick={onButtonClick.bind(this, 'stop')}
                 >
-                    {killable ? 'Kill' : 'Stop'}
+                    Stop
+                </Button.Danger>
+            </Can>
+            <Can key="control-kill" action={'control.stop'}>
+                <Button.Danger
+                    className={'flex-1'}
+                    disabled={status === 'offline'}
+                    onClick={onButtonClick.bind(this, 'kill')}
+                >
+                    Kill
                 </Button.Danger>
             </Can>
         </div>

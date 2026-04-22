@@ -8,6 +8,18 @@ Route::get('/', [Admin\BaseController::class, 'index'])->name('admin.index');
 
 /*
 |--------------------------------------------------------------------------
+| Admin Logs Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/logs
+|
+*/
+Route::group(['prefix' => 'logs'], function () {
+    Route::get('/', [Admin\AdminLogsController::class, 'index'])->name('admin.logs.index');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Location Controller Routes
 |--------------------------------------------------------------------------
 |
@@ -74,6 +86,82 @@ Route::group(['prefix' => 'settings'], function () {
     Route::patch('/', [Admin\Settings\IndexController::class, 'update']);
     Route::patch('/mail', [Admin\Settings\MailController::class, 'update']);
     Route::patch('/advanced', [Admin\Settings\AdvancedController::class, 'update']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| GZTEAM Settings Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/gzteam
+|
+*/
+Route::group(['prefix' => 'gzteam'], function () {
+    Route::get('/', [Admin\GzteamController::class, 'index'])->name('admin.gzteam.index');
+    Route::post('/', [Admin\GzteamController::class, 'update'])->name('admin.gzteam.update');
+    Route::post('/test', [Admin\GzteamController::class, 'test'])->name('admin.gzteam.test');
+    Route::post('/registration', [Admin\GzteamController::class, 'updateRegistration'])->name('admin.gzteam.update.registration');
+    Route::post('/language', [Admin\GzteamController::class, 'updateLanguage'])->name('admin.gzteam.update.language');
+    Route::post('/gpanel-ai', [Admin\GzteamController::class, 'updateGPanelAI'])->name('admin.gzteam.update.gpanel-ai');
+    Route::post('/test-gpanel-ai', [Admin\GzteamController::class, 'testGPanelAI'])->name('admin.gzteam.test.gpanel-ai');
+    Route::post('/gzfree-servers', [Admin\GzteamController::class, 'updateGzFreeServers'])->name('admin.gzteam.update.gzfree-servers');
+});
+
+/*
+|--------------------------------------------------------------------------
+| GZ Subdomain Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/gzsubdomain
+|
+*/
+Route::group(['prefix' => 'gzsubdomain'], function () {
+    Route::get('/', [Admin\GZSubdomainController::class, 'index'])->name('admin.gzsubdomain.index');
+    Route::post('/settings', [Admin\GZSubdomainController::class, 'updateSettings'])->name('admin.gzsubdomain.settings');
+    Route::post('/test-cloudflare', [Admin\GZSubdomainController::class, 'testCloudflare'])->name('admin.gzsubdomain.test-cloudflare');
+    
+    // Domain management
+    Route::get('/domains', [Admin\GZSubdomainController::class, 'domains'])->name('admin.gzsubdomain.domains');
+    Route::get('/domains/create', [Admin\GZSubdomainController::class, 'createDomain'])->name('admin.gzsubdomain.domains.create');
+    Route::post('/domains', [Admin\GZSubdomainController::class, 'storeDomain'])->name('admin.gzsubdomain.domains.store');
+    Route::get('/domains/{id}/edit', [Admin\GZSubdomainController::class, 'editDomain'])->name('admin.gzsubdomain.domains.edit');
+    Route::post('/domains/{id}', [Admin\GZSubdomainController::class, 'updateDomain'])->name('admin.gzsubdomain.domains.update');
+    Route::delete('/domains/{id}', [Admin\GZSubdomainController::class, 'destroyDomain'])->name('admin.gzsubdomain.domains.destroy');
+    
+    // Subdomain management
+    Route::get('/subdomains', [Admin\GZSubdomainController::class, 'subdomains'])->name('admin.gzsubdomain.subdomains');
+    Route::post('/subdomains/{id}/sync', [Admin\GZSubdomainController::class, 'syncSubdomain'])->name('admin.gzsubdomain.subdomains.sync');
+    Route::delete('/subdomains/{id}', [Admin\GZSubdomainController::class, 'destroySubdomain'])->name('admin.gzsubdomain.subdomains.destroy');
+});
+
+/*
+|--------------------------------------------------------------------------
+| GZ Plugin Installer Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/gzplugininstaller
+|
+*/
+Route::group(['prefix' => 'gzplugininstaller'], function () {
+    Route::get('/', [Admin\GZPluginInstallerController::class, 'index'])->name('admin.gzplugininstaller.index');
+    Route::post('/settings', [Admin\GZPluginInstallerController::class, 'updateSettings'])->name('admin.gzplugininstaller.settings');
+});
+
+/*
+|--------------------------------------------------------------------------
+| GZ Free Servers Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/gzfreeservers
+|
+*/
+Route::group(['prefix' => 'gzfreeservers'], function () {
+    Route::get('/', [Admin\GzFreeServersController::class, 'index'])->name('admin.gzfreeservers.index');
+    Route::get('/create', [Admin\GzFreeServersController::class, 'create'])->name('admin.gzfreeservers.create');
+    Route::get('/edit/{id}', [Admin\GzFreeServersController::class, 'edit'])->name('admin.gzfreeservers.edit');
+    Route::post('/store', [Admin\GzFreeServersController::class, 'store'])->name('admin.gzfreeservers.store');
+    Route::post('/update/{id}', [Admin\GzFreeServersController::class, 'update'])->name('admin.gzfreeservers.update');
+    Route::delete('/delete/{id}', [Admin\GzFreeServersController::class, 'destroy'])->name('admin.gzfreeservers.delete');
 });
 
 /*
@@ -225,4 +313,94 @@ Route::group(['prefix' => 'nests'], function () {
     Route::delete('/view/{nest:id}', [Admin\Nests\NestController::class, 'destroy']);
     Route::delete('/egg/{egg:id}', [Admin\Nests\EggController::class, 'destroy']);
     Route::delete('/egg/{egg:id}/variables/{variable:id}', [Admin\Nests\EggVariableController::class, 'destroy']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Shop Controller Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/shop
+|
+*/
+Route::group(['prefix' => 'shop'], function () {
+    Route::group(['prefix' => 'settings'], function () {
+        Route::get('/payments', [Admin\Shop\SettingsController::class, 'payments'])->name('admin.shop.settings.payments');
+        Route::get('/servers', [Admin\Shop\SettingsController::class, 'servers'])->name('admin.shop.settings.servers');
+        Route::get('/tos', [Admin\Shop\SettingsController::class, 'tos'])->name('admin.shop.settings.tos');
+        Route::get('/invoice', [Admin\Shop\SettingsController::class, 'invoice'])->name('admin.shop.settings.invoice');
+        Route::get('/affiliate', [Admin\Shop\SettingsController::class, 'affiliate'])->name('admin.shop.settings.affiliate');
+
+        Route::post('/payments', [Admin\Shop\SettingsController::class, 'savePayments']);
+        Route::post('/settings', [Admin\Shop\SettingsController::class, 'saveSettings'])->name('admin.shop.settings');
+        Route::post('/servers', [Admin\Shop\SettingsController::class, 'saveServerSettings']);
+        Route::post('/tos', [Admin\Shop\SettingsController::class, 'saveTos']);
+        Route::post('/invoice', [Admin\Shop\SettingsController::class, 'saveInvoice']);
+        Route::post('/affiliate', [Admin\Shop\SettingsController::class, 'saveAffiliate']);
+    });
+
+    Route::group(['prefix' => 'payments'], function () {
+        Route::get('/', [Admin\Shop\PaymentsController::class, 'index'])->name('admin.shop.payments');
+        Route::get('/invoice/{id}', [Admin\Shop\PaymentsController::class, 'viewInvoice'])->name('admin.shop.payments.invoice');
+    });
+
+    Route::group(['prefix' => 'categories'], function () {
+        Route::get('/', [Admin\Shop\CategoriesController::class, 'index'])->name('admin.shop.categories');
+        Route::get('/games', [Admin\Shop\GamesController::class, 'index'])->name('admin.shop.categories.games.categories');
+
+        Route::post('/create', [Admin\Shop\CategoriesController::class, 'create'])->name('admin.shop.categories.create');
+
+        Route::delete('/delete', [Admin\Shop\CategoriesController::class, 'delete'])->name('admin.shop.categories.delete');
+
+        Route::group(['prefix' => '{id}'], function () {
+            Route::get('/edit', [Admin\Shop\CategoriesController::class, 'edit'])->name('admin.shop.categories.edit');
+
+            Route::post('/edit', [Admin\Shop\CategoriesController::class, 'update']);
+
+            Route::group(['prefix' => 'games'], function () {
+                Route::get('/', [Admin\Shop\GamesController::class, 'games'])->name('admin.shop.categories.games');
+                Route::get('/create', [Admin\Shop\GamesController::class, 'create'])->name('admin.shop.categories.games.create');
+                Route::get('/{gameId}/edit', [Admin\Shop\GamesController::class, 'edit'])->name('admin.shop.categories.games.edit');
+
+                Route::post('/create', [Admin\Shop\GamesController::class, 'store']);
+                Route::post('/{gameId}/edit', [Admin\Shop\GamesController::class, 'update']);
+                Route::post('/{gameId}/move', [Admin\Shop\GamesController::class, 'move'])->name('admin.shop.categories.games.move');
+
+                Route::delete('/delete', [Admin\Shop\GamesController::class, 'delete'])->name('admin.shop.categories.games.delete');
+            });
+
+            Route::group(['prefix' => 'plans'], function () {
+                Route::get('/create', [Admin\Shop\GamesController::class, 'createPlan'])->name('admin.shop.categories.plans.create');
+                Route::get('/{planId}/edit', [Admin\Shop\GamesController::class, 'editPlan'])->name('admin.shop.categories.plans.edit');
+
+                Route::post('/create', [Admin\Shop\GamesController::class, 'storePlan']);
+                Route::post('/{planId}/edit', [Admin\Shop\GamesController::class, 'updatePlan']);
+                Route::post('/{planId}/move', [Admin\Shop\GamesController::class, 'movePlan'])->name('admin.shop.categories.plans.move');
+
+                Route::delete('/delete', [Admin\Shop\GamesController::class, 'deletePlan'])->name('admin.shop.categories.plans.delete');
+            });
+        });
+    });
+
+/*
+|--------------------------------------------------------------------------
+| TicketPro Routes
+|--------------------------------------------------------------------------
+*/
+Route::group(['prefix' => 'ticketpro'], function () {
+    Route::get('/', [Admin\TicketPro\TicketProController::class, 'index'])->name('admin.ticketpro');
+    Route::post('/', [Admin\TicketPro\TicketProController::class, 'handlePost'])->name('admin.ticketpro.post');
+    Route::get('/ticket/{id}', [Admin\TicketPro\TicketProController::class, 'getTicket'])->name('admin.ticketpro.ticket');
+
+    Route::post('/settings', [Admin\TicketPro\TicketProController::class, 'saveSettings'])->name('admin.ticketpro.settings');
+    Route::post('/department', [Admin\TicketPro\TicketProController::class, 'saveDepartment'])->name('admin.ticketpro.department');
+    Route::post('/department/delete', [Admin\TicketPro\TicketProController::class, 'deleteDepartment'])->name('admin.ticketpro.department.delete');
+    Route::post('/status', [Admin\TicketPro\TicketProController::class, 'saveStatus'])->name('admin.ticketpro.status');
+    Route::post('/status/delete', [Admin\TicketPro\TicketProController::class, 'deleteStatus'])->name('admin.ticketpro.status.delete');
+    Route::post('/ticket/reply', [Admin\TicketPro\TicketProController::class, 'replyTicket'])->name('admin.ticketpro.reply');
+    Route::post('/ticket/status', [Admin\TicketPro\TicketProController::class, 'changeStatus'])->name('admin.ticketpro.ticket.status');
+    Route::post('/ticket/create', [Admin\TicketPro\TicketProController::class, 'createTicket'])->name('admin.ticketpro.ticket.create');
+    Route::post('/users/search', [Admin\TicketPro\TicketProController::class, 'searchUsers'])->name('admin.ticketpro.users.search');
+    Route::post('/upload', [Admin\TicketPro\TicketProController::class, 'uploadAttachment'])->name('admin.ticketpro.upload');
+});
 });

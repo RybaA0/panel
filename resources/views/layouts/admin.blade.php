@@ -28,6 +28,8 @@
             {!! Theme::css('css/pterodactyl.css?t={cache-version}') !!}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+            <link rel="stylesheet" href="/css/ticketpro.css">
+            <link rel="stylesheet" href="/css/admin-custom.css">
 
             <!--[if lt IE 9]>
             <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
@@ -69,60 +71,206 @@
             <aside class="main-sidebar">
                 <section class="sidebar">
                     <ul class="sidebar-menu">
-                        <li class="header">BASIC ADMINISTRATION</li>
-                        <li class="{{ Route::currentRouteName() !== 'admin.index' ?: 'active' }}">
-                            <a href="{{ route('admin.index') }}">
-                                <i class="fa fa-home"></i> <span>Overview</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.index') || starts_with(Route::currentRouteName(), 'admin.settings') || starts_with(Route::currentRouteName(), 'admin.api') ? 'active' : '' }}" data-category="admin">
+                            <a href="#">
+                                <i class="fa fa-cog"></i> <span>ADMIN</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ Route::currentRouteName() !== 'admin.index' ?: 'active' }}">
+                                    <a href="{{ route('admin.index') }}">
+                                        <i class="fa fa-home"></i> <span>Overview</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.settings') ?: 'active' }}">
+                                    <a href="{{ route('admin.settings')}}">
+                                        <i class="fa fa-wrench"></i> <span>Settings</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.api') ?: 'active' }}">
+                                    <a href="{{ route('admin.api.index')}}">
+                                        <i class="fa fa-gamepad"></i> <span>Application API</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.logs') ?: 'active' }}">
+                                    <a href="{{ route('admin.logs.index')}}">
+                                        <i class="fa fa-history"></i> <span>Admin Logs</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.settings') ?: 'active' }}">
-                            <a href="{{ route('admin.settings')}}">
-                                <i class="fa fa-wrench"></i> <span>Settings</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.databases') || starts_with(Route::currentRouteName(), 'admin.locations') || starts_with(Route::currentRouteName(), 'admin.nodes') || starts_with(Route::currentRouteName(), 'admin.servers') || starts_with(Route::currentRouteName(), 'admin.users') ? 'active' : '' }}" data-category="management">
+                            <a href="#">
+                                <i class="fa fa-tasks"></i> <span>MANAGEMENT</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.databases') ?: 'active' }}">
+                                    <a href="{{ route('admin.databases') }}">
+                                        <i class="fa fa-database"></i> <span>Databases</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.locations') ?: 'active' }}">
+                                    <a href="{{ route('admin.locations') }}">
+                                        <i class="fa fa-globe"></i> <span>Locations</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nodes') ?: 'active' }}">
+                                    <a href="{{ route('admin.nodes') }}">
+                                        <i class="fa fa-sitemap"></i> <span>Nodes</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.servers') ?: 'active' }}">
+                                    <a href="{{ route('admin.servers') }}">
+                                        <i class="fa fa-server"></i> <span>Servers</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.users') ?: 'active' }}">
+                                    <a href="{{ route('admin.users') }}">
+                                        <i class="fa fa-users"></i> <span>Users</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.api') ?: 'active' }}">
-                            <a href="{{ route('admin.api.index')}}">
-                                <i class="fa fa-gamepad"></i> <span>Application API</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.gzteam') || starts_with(Route::currentRouteName(), 'admin.gzsubdomain') || starts_with(Route::currentRouteName(), 'admin.gzplugininstaller') ? 'active' : '' }}" data-category="gzteam">
+                            <a href="#">
+                                <i class="fa fa-cube"></i> <span>GZTEAM SETTINGS</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li>
+                                    <a href="{{ route('admin.gzteam.index') }}?tab=tab_registration">
+                                        <i class="fa fa-user-plus"></i> <span>Registration</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.gzteam.index') }}?tab=tab_discord">
+                                        <i class="fa fa-comments"></i> <span>Discord</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.gzteam.index') }}?tab=tab_language">
+                                        <i class="fa fa-language"></i> <span>Translation</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.gzteam.index') }}?tab=tab_gpanel_ai">
+                                        <i class="fa fa-lightbulb-o"></i> <span>GPanel AI</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('admin.gzteam.index') }}?tab=tab_free_servers">
+                                        <i class="fa fa-gift"></i> <span>GZ Free Servers</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.gzsubdomain') ?: 'active' }}">
+                                    <a href="{{ route('admin.gzsubdomain.index') }}">
+                                        <i class="fa fa-globe"></i> <span>GZ Subdomain</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.gzplugininstaller') ?: 'active' }}">
+                                    <a href="{{ route('admin.gzplugininstaller.index') }}">
+                                        <i class="fa fa-plug"></i> <span>GZ Plugin Installer</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="header">MANAGEMENT</li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.databases') ?: 'active' }}">
-                            <a href="{{ route('admin.databases') }}">
-                                <i class="fa fa-database"></i> <span>Databases</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.gzfreeservers') ? 'active' : '' }}" data-category="freeservers">
+                            <a href="#">
+                                <i class="fa fa-gift"></i> <span>FREE SERVERS</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.gzfreeservers') ?: 'active' }}">
+                                    <a href="{{ route('admin.gzfreeservers.index') }}">
+                                        <i class="fa fa-list"></i> <span>Manage Packages</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.locations') ?: 'active' }}">
-                            <a href="{{ route('admin.locations') }}">
-                                <i class="fa fa-globe"></i> <span>Locations</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.shop') ? 'active' : '' }}" data-category="shop">
+                            <a href="#">
+                                <i class="fa fa-shopping-cart"></i> <span>SHOP MANAGEMENT</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.shop.settings') ?: 'active' }}">
+                                    <a href="{{ route('admin.shop.settings.payments') }}">
+                                        <i class="fa fa-cog"></i> <span>Settings</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.shop.categories') || starts_with(Route::currentRouteName(), 'admin.shop.categories.games') ?: 'active' }}">
+                                    <a href="{{ route('admin.shop.categories') }}">
+                                        <i class="fa fa-list"></i> <span>Categories</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.shop.categories.games') ?: 'active' }}">
+                                    <a href="{{ route('admin.shop.categories.games.categories') }}">
+                                        <i class="fa fa-play"></i> <span>Games</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.shop.payments') ?: 'active' }}">
+                                    <a href="{{ route('admin.shop.payments') }}">
+                                        <i class="fa fa-money"></i> <span>Payments</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nodes') ?: 'active' }}">
-                            <a href="{{ route('admin.nodes') }}">
-                                <i class="fa fa-sitemap"></i> <span>Nodes</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.mounts') || starts_with(Route::currentRouteName(), 'admin.nests') ? 'active' : '' }}" data-category="service">
+                            <a href="#">
+                                <i class="fa fa-cogs"></i> <span>SERVICE MANAGEMENT</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.mounts') ?: 'active' }}">
+                                    <a href="{{ route('admin.mounts') }}">
+                                        <i class="fa fa-magic"></i> <span>Mounts</span>
+                                    </a>
+                                </li>
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
+                                    <a href="{{ route('admin.nests') }}">
+                                        <i class="fa fa-th-large"></i> <span>Nests</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.servers') ?: 'active' }}">
-                            <a href="{{ route('admin.servers') }}">
-                                <i class="fa fa-server"></i> <span>Servers</span>
+                        <li class="treeview {{ starts_with(Route::currentRouteName(), 'admin.ticketpro') ? 'active' : '' }}" data-category="support">
+                            <a href="#">
+                                <i class="fa fa-life-ring"></i> <span>SUPPORT</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
                             </a>
-                        </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.users') ?: 'active' }}">
-                            <a href="{{ route('admin.users') }}">
-                                <i class="fa fa-users"></i> <span>Users</span>
-                            </a>
-                        </li>
-                        <li class="header">SERVICE MANAGEMENT</li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.mounts') ?: 'active' }}">
-                            <a href="{{ route('admin.mounts') }}">
-                                <i class="fa fa-magic"></i> <span>Mounts</span>
-                            </a>
-                        </li>
-                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
-                            <a href="{{ route('admin.nests') }}">
-                                <i class="fa fa-th-large"></i> <span>Nests</span>
-                            </a>
+                            <ul class="treeview-menu">
+                                <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.ticketpro') ?: 'active' }}">
+                                    <a href="{{ route('admin.ticketpro') }}">
+                                        <i class="fa fa-ticket"></i> <span>TicketPro</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                     </ul>
+                    
+                    <!-- GPanel Neon Badge -->
+                    <div class="gpanel-badge">
+                        <div class="gpanel-badge-content">
+                            <div class="gpanel-title">GPANEL</div>
+                            <div class="gpanel-version">Version 1.0.0</div>
+                            <div class="gpanel-author">By GZHOST</div>
+                        </div>
+                    </div>
                 </section>
             </aside>
             <div class="content-wrapper">
@@ -207,6 +355,40 @@
             <script>
                 $(function () {
                     $('[data-toggle="tooltip"]').tooltip();
+                    
+                    // Collapsible menu functionality for all categories
+                    $('.sidebar-menu li.treeview').each(function() {
+                        var $menu = $(this);
+                        var category = $menu.data('category');
+                        var storageKey = category + 'MenuCollapsed';
+                        var menuState = localStorage.getItem(storageKey);
+                        
+                        // Restore saved state or expand if on active page
+                        if (menuState === 'true') {
+                            $menu.removeClass('active menu-open');
+                            $menu.find('.treeview-menu').hide();
+                        } else if ($menu.hasClass('active')) {
+                            $menu.addClass('menu-open');
+                            $menu.find('.treeview-menu').show();
+                        }
+                        
+                        // Handle click on menu
+                        $menu.find('> a').on('click', function(e) {
+                            e.preventDefault();
+                            var $parent = $(this).parent();
+                            var $submenu = $parent.find('.treeview-menu');
+                            
+                            if ($parent.hasClass('menu-open')) {
+                                $parent.removeClass('menu-open');
+                                $submenu.slideUp(200);
+                                localStorage.setItem(storageKey, 'true');
+                            } else {
+                                $parent.addClass('menu-open');
+                                $submenu.slideDown(200);
+                                localStorage.setItem(storageKey, 'false');
+                            }
+                        });
+                    });
                 })
             </script>
         @show

@@ -134,6 +134,15 @@ class User extends Model implements
         'totp_authenticated_at',
         'gravatar',
         'root_admin',
+        'country',
+        'address',
+        'zip_code',
+        'credit',
+        'affiliate_code',
+        'referred_by',
+        'uuid',
+        'free_servers_used',
+        'last_free_server_created_at',
     ];
 
     /**
@@ -144,6 +153,14 @@ class User extends Model implements
         'use_totp' => 'boolean',
         'gravatar' => 'boolean',
         'totp_authenticated_at' => 'datetime',
+        'country' => 'string',
+        'address' => 'string',
+        'zip_code' => 'string',
+        'credit' => 'decimal:2',
+        'affiliate_code' => 'string',
+        'referred_by' => 'integer',
+        'free_servers_used' => 'integer',
+        'last_free_server_created_at' => 'datetime',
     ];
 
     /**
@@ -295,5 +312,82 @@ class User extends Model implements
                 $builder->where('servers.owner_id', $this->id)->orWhere('subusers.user_id', $this->id);
             })
             ->groupBy('servers.id');
+    }
+
+    /**
+     * Get all free servers owned by this user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\Pterodactyl\Models\Server, $this>
+     */
+    public function freeServers(): HasMany
+    {
+        return $this->hasMany(Server::class, 'owner_id')->where('is_free_server', true);
+    }
+
+    /**
+     * Check if user can create a new free server.
+     */
+    public function canCreateFreeServer(): bool
+    {
+        // Get settings from database (Admin Panel format)
+        $enabled = \Illuminate\Support\Facades\DB::table('settings')
+            ->where('key', 'settings::gzteam:gzfree_servers:enabled')
+            ->value('value');
+        $systemEnabled = $enabled === 'true' || $enabled === '1' || $enabled === 1 || $enabled === true;
+        
+        if (!$systemEnabled) {
+            return false;
+        }
+
+        $limitValue = \Illuminate\Support\Facades\DB::table('settings')
+            ->where('key', 'settings::gzteam:gzfree_servers:limit_per_user')
+            ->value('value');
+        $limit = $limitValue ? (int)$limitValue : 1;
+        
+        $currentCount = $this->getFreeServersCount();
+
+        return $currentCount < $limit;
+    }
+
+    /**
+     * Get the count of active free servers for this user.
+     */
+    public function getFreeServersCount(): int
+    {
+        return $this->freeServers()->count();
+    }
+
+    /**
+     * Increment the free servers used counter.
+     */
+    public function incrementFreeServersUsed(): void
+    {
+        $this->increment('free_servers_used');
+        $this->update(['last_free_server_created_at' => now()]);
+    }
+
+    /**
+     * Decrement the free servers used counter.
+     */
+    public function decrementFreeServersUsed(): void
+    {
+        if ($this->free_servers_used > 0) {
+            $this->decrement('free_servers_used');
+        }
+    }
+
+    /**
+     * Get remaining free server slots.
+     */
+    public function getRemainingFreeServerSlots(): int
+    {
+        $limitValue = \Illuminate\Support\Facades\DB::table('settings')
+            ->where('key', 'settings::gzteam:gzfree_servers:limit_per_user')
+            ->value('value');
+        $limit = $limitValue ? (int)$limitValue : 1;
+        
+        $used = $this->getFreeServersCount();
+
+        return max(0, $limit - $used);
     }
 }

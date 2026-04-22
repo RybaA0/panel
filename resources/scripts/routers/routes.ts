@@ -8,11 +8,16 @@ import NetworkContainer from '@/components/server/network/NetworkContainer';
 import StartupContainer from '@/components/server/startup/StartupContainer';
 import FileManagerContainer from '@/components/server/files/FileManagerContainer';
 import SettingsContainer from '@/components/server/settings/SettingsContainer';
+import PluginsContainer from '@/components/server/plugins/PluginsContainer';
+import SubdomainContainer from '@/components/server/subdomains/SubdomainContainer';
+import GPanelAIContainer from '@/components/server/gpanel-ai/GPanelAIContainer';
 import AccountOverviewContainer from '@/components/dashboard/AccountOverviewContainer';
 import AccountApiContainer from '@/components/dashboard/AccountApiContainer';
 import AccountSSHContainer from '@/components/dashboard/ssh/AccountSSHContainer';
 import ActivityLogContainer from '@/components/dashboard/activity/ActivityLogContainer';
 import ServerActivityLogContainer from '@/components/server/ServerActivityLogContainer';
+import PersonalSettingsContainer from '@/components/dashboard/PersonalSettingsContainer';
+import TicketListPage from '@/components/dashboard/ticketpro/TicketListPage';
 
 // Each of the router files is already code split out appropriately — so
 // all of the items above will only be loaded in when that router is loaded.
@@ -64,6 +69,11 @@ export default {
             path: '/activity',
             name: 'Activity',
             component: ActivityLogContainer,
+        },
+        {
+            path: '/personal',
+            name: undefined,
+            component: PersonalSettingsContainer,
         },
     ],
     server: [
@@ -129,6 +139,18 @@ export default {
             component: StartupContainer,
         },
         {
+            path: '/plugins',
+            permission: 'file.read',
+            name: 'Plugins',
+            component: PluginsContainer,
+        },
+        {
+            path: '/subdomains',
+            permission: null,
+            name: 'Subdomains',
+            component: SubdomainContainer,
+        },
+        {
             path: '/settings',
             permission: ['settings.*', 'file.sftp'],
             name: 'Settings',
@@ -139,6 +161,12 @@ export default {
             permission: 'activity.*',
             name: 'Activity',
             component: ServerActivityLogContainer,
+        },
+        {
+            path: '/ai',
+            permission: null,
+            name: 'AI Assistant',
+            component: GPanelAIContainer,
         },
     ],
 } as Routes;

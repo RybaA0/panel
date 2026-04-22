@@ -15,6 +15,19 @@
 @section('content')
 <div class="row">
     <div class="col-xs-12">
+        <div class="box box-info">
+            <div class="box-header with-border">
+                <h3 class="box-title">Panel Edit: GZHOST Team</h3>
+            </div>
+            <div class="box-body">
+                <p><i class="fa fa-info-circle"></i> Ten panel został dostosowany i zarządzany przez <strong>GZHOST Team</strong>.</p>
+                <p>W razie pytań lub problemów, skontaktuj się z naszym zespołem wsparcia.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-xs-12">
         <div class="box
             @if($version->isLatestPanel())
                 box-success

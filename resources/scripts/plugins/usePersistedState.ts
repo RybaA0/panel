@@ -8,7 +8,12 @@ export function usePersistedState<S = undefined>(
         try {
             const item = localStorage.getItem(key);
 
-            return JSON.parse(item || String(defaultValue));
+            // Jeśli item jest null lub pusty string, zwróć defaultValue
+            if (!item) {
+                return defaultValue;
+            }
+
+            return JSON.parse(item);
         } catch (e) {
             console.warn('Failed to retrieve persisted value from store.', e);
 

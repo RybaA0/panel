@@ -14,16 +14,20 @@ export default createGlobalStyle`
     }
 
     body {
-        ${tw`font-sans bg-neutral-800 text-neutral-200`};
+        ${tw`font-sans`};
+        background: #0b0f19;
+        color: #ffffff;
         letter-spacing: 0.015em;
     }
 
     h1, h2, h3, h4, h5, h6 {
         ${tw`font-medium tracking-normal font-header`};
+        color: #ffffff;
     }
 
     p {
-        ${tw`text-neutral-200 leading-snug font-sans`};
+        ${tw`leading-snug font-sans`};
+        color: #ffffff;
     }
 
     form {
@@ -56,7 +60,8 @@ export default createGlobalStyle`
         border-right-width: 4px;
         border-left-width: 4px;
         -webkit-border-radius: 9px 4px;
-        -webkit-box-shadow: inset 0 0 0 1px hsl(211, 10%, 53%), inset 0 0 0 4px hsl(209deg 18% 30%);
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        border: 2px solid rgba(255,255,255,0.08);
     }
 
     ::-webkit-scrollbar-track-piece {

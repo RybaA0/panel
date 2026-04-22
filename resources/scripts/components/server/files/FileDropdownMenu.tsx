@@ -1,4 +1,4 @@
-import React, { memo, useRef, useState } from 'react';
+import React, { memo, useRef, useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
     faBoxOpen,
@@ -59,11 +59,19 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
     const [showSpinner, setShowSpinner] = useState(false);
     const [modal, setModal] = useState<ModalType | null>(null);
     const [showConfirmation, setShowConfirmation] = useState(false);
+    const isMounted = useRef(true);
 
     const uuid = ServerContext.useStoreState((state) => state.server.data!.uuid);
     const { mutate } = useFileManagerSwr();
     const { clearAndAddHttpError, clearFlashes } = useFlash();
     const directory = ServerContext.useStoreState((state) => state.files.directory);
+
+    useEffect(() => {
+        isMounted.current = true;
+        return () => {
+            isMounted.current = false;
+        };
+    }, []);
 
     useEventListener(`pterodactyl:files:ctx:${file.key}`, (e: CustomEvent) => {
         if (onClickRef.current) {
@@ -91,7 +99,11 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
         copyFile(uuid, join(directory, file.name))
             .then(() => mutate())
             .catch((error) => clearAndAddHttpError({ key: 'files', error }))
-            .then(() => setShowSpinner(false));
+            .then(() => {
+                if (isMounted.current) {
+                    setShowSpinner(false);
+                }
+            });
     };
 
     const doDownload = () => {
@@ -104,7 +116,11 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
                 window.location = url;
             })
             .catch((error) => clearAndAddHttpError({ key: 'files', error }))
-            .then(() => setShowSpinner(false));
+            .then(() => {
+                if (isMounted.current) {
+                    setShowSpinner(false);
+                }
+            });
     };
 
     const doArchive = () => {
@@ -114,7 +130,11 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
         compressFiles(uuid, directory, [file.name])
             .then(() => mutate())
             .catch((error) => clearAndAddHttpError({ key: 'files', error }))
-            .then(() => setShowSpinner(false));
+            .then(() => {
+                if (isMounted.current) {
+                    setShowSpinner(false);
+                }
+            });
     };
 
     const doUnarchive = () => {
@@ -124,7 +144,11 @@ const FileDropdownMenu = ({ file }: { file: FileObject }) => {
         decompressFiles(uuid, directory, file.name)
             .then(() => mutate())
             .catch((error) => clearAndAddHttpError({ key: 'files', error }))
-            .then(() => setShowSpinner(false));
+            .then(() => {
+                if (isMounted.current) {
+                    setShowSpinner(false);
+                }
+            });
     };
 
     return (

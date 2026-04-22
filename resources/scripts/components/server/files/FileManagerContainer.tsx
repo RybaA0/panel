@@ -40,6 +40,8 @@ export default () => {
 
     const setSelectedFiles = ServerContext.useStoreActions((actions) => actions.files.setSelectedFiles);
     const selectedFilesLength = ServerContext.useStoreState((state) => state.files.selectedFiles.length);
+    
+    const [searchTerm, setSearchTerm] = React.useState('');
 
     useEffect(() => {
         clearFlashes('files');
@@ -89,6 +91,17 @@ export default () => {
                 <Spinner size={'large'} centered />
             ) : (
                 <>
+                    {files.length > 0 && (
+                        <div css={tw`mb-4`}>
+                            <input
+                                type="text"
+                                placeholder="Search files..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                css={tw`w-full px-4 py-2 bg-neutral-800 border border-neutral-700 rounded text-neutral-200 placeholder-neutral-500 focus:border-primary-400 focus:outline-none transition-colors`}
+                            />
+                        </div>
+                    )}
                     {!files.length ? (
                         <p css={tw`text-sm text-neutral-400 text-center`}>This directory seems to be empty.</p>
                     ) : (
@@ -102,9 +115,25 @@ export default () => {
                                         </p>
                                     </div>
                                 )}
-                                {sortFiles(files.slice(0, 250)).map((file) => (
-                                    <FileObjectRow key={file.key} file={file} />
-                                ))}
+                                {(() => {
+                                    const filteredFiles = searchTerm
+                                        ? files.filter((file) =>
+                                              file.name.toLowerCase().includes(searchTerm.toLowerCase())
+                                          )
+                                        : files;
+
+                                    if (filteredFiles.length === 0) {
+                                        return (
+                                            <p css={tw`text-sm text-neutral-400 text-center py-4`}>
+                                                No files match your search.
+                                            </p>
+                                        );
+                                    }
+
+                                    return sortFiles(filteredFiles.slice(0, 250)).map((file) => (
+                                        <FileObjectRow key={file.key} file={file} />
+                                    ));
+                                })()}
                                 <MassActionsBar />
                             </div>
                         </CSSTransition>

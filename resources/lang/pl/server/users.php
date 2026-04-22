@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'permissions' => [
+        'websocket_*' => 'Umożliwia dostęp do websocket dla tego serwera.',
+        'control_console' => 'Umożliwia użytkownikowi wysyłanie danych do konsoli serwera.',
+        'control_start' => 'Umożliwia użytkownikowi uruchomienie instancji serwera.',
+        'control_stop' => 'Umożliwia użytkownikowi zatrzymanie instancji serwera.',
+        'control_restart' => 'Umożliwia użytkownikowi restart instancji serwera.',
+        'control_kill' => 'Umożliwia użytkownikowi zabicie instancji serwera.',
+        'user_create' => 'Umożliwia użytkownikowi tworzenie nowych kont użytkowników dla serwera.',
+        'user_read' => 'Umożliwia użytkownikowi uprawnienia do przeglądania użytkowników powiązanych z tym serwerem.',
+        'user_update' => 'Umożliwia użytkownikowi modyfikowanie innych użytkowników powiązanych z tym serwerem.',
+        'user_delete' => 'Umożliwia użytkownikowi usuwanie innych użytkowników powiązanych z tym serwerem.',
+        'file_create' => 'Umożliwia użytkownikowi uprawnienia do tworzenia nowych plików i katalogów.',
+        'file_read' => 'Umożliwia użytkownikowi przeglądanie plików i folderów powiązanych z tą instancją serwera, a także przeglądanie ich zawartości.',
+        'file_update' => 'Umożliwia użytkownikowi aktualizowanie plików i folderów powiązanych z serwerem.',
+        'file_delete' => 'Umożliwia użytkownikowi usuwanie plików i katalogów.',
+        'file_archive' => 'Umożliwia użytkownikowi tworzenie archiwów plików i dekompresowanie istniejących archiwów.',
+        'file_sftp' => 'Umożliwia użytkownikowi wykonywanie powyższych akcji na plikach za pomocą klienta SFTP.',
+        'allocation_read' => 'Umożliwia dostęp do stron zarządzania alokacją serwera.',
+        'allocation_update' => 'Umożliwia użytkownikowi uprawnienia do dokonywania modyfikacji alokacji serwera.',
+        'database_create' => 'Umożliwia użytkownikowi uprawnienia do utworzenia nowej bazy danych dla serwera.',
+        'database_read' => 'Umożliwia użytkownikowi uprawnienia do przeglądania baz danych serwera.',
+        'database_update' => 'Umożliwia użytkownikowi uprawnienia do dokonywania modyfikacji w bazie danych. Jeśli użytkownik nie ma również uprawnienia "Wyświetl hasło", nie będzie mógł modyfikować hasła.',
+        'database_delete' => 'Umożliwia użytkownikowi uprawnienia do usunięcia instancji bazy danych.',
+        'database_view_password' => 'Umożliwia użytkownikowi uprawnienia do przeglądania hasła bazy danych w systemie.',
+        'schedule_create' => 'Umożliwia użytkownikowi utworzenie nowego harmonogramu dla serwera.',
+        'schedule_read' => 'Umożliwia użytkownikowi uprawnienia do przeglądania harmonogramów dla serwera.',
+        'schedule_update' => 'Umożliwia użytkownikowi uprawnienia do dokonywania modyfikacji istniejącego harmonogramu serwera.',
+        'schedule_delete' => 'Umożliwia użytkownikowi usunięcie harmonogramu dla serwera.',
+    ],
+];

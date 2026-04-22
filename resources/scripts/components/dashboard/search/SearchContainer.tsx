@@ -19,9 +19,10 @@ export default () => {
     return (
         <>
             {visible && <SearchModal appear visible={visible} onDismissed={() => setVisible(false)} />}
-            <Tooltip placement={'bottom'} content={'Search'}>
-                <div className={'navigation-link'} onClick={() => setVisible(true)}>
-                    <FontAwesomeIcon icon={faSearch} />
+            <Tooltip placement={'right'} content={'Search'}>
+                <div className={'subbar-link'} onClick={() => setVisible(true)}>
+                    <FontAwesomeIcon icon={faSearch} className={'mr-3'} />
+                    <span>Search</span>
                 </div>
             </Tooltip>
         </>
